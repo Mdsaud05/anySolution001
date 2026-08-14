@@ -1,0 +1,48 @@
+{% extends "layouts/provider.html" %}
+
+{% block title %}Calendar View - AnySolution{% endblock %}
+{% block page_heading %}Monthly & Weekly Master Schedule{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <h3 class="font-extrabold text-base text-slate-900">Your Appointment Calendar</h3>
+            <div class="flex gap-2">
+                <span class="inline-flex items-center gap-1 text-xs text-blue-700 font-bold bg-blue-50 px-3 py-1 rounded-lg">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span> Confirmed
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-bold bg-emerald-50 px-3 py-1 rounded-lg">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Completed
+                </span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+            {% for b in bookings %}
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-xs text-slate-900">{{ b.booking_date.strftime('%A, %d %b %Y') if b.booking_date else 'Pending Date' }}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {% if b.status == 'completed' %}bg-emerald-100 text-emerald-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                            {{ b.status.upper() }}
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-700 font-bold">
+                        {{ b.service_request.title if b.service_request else 'Appointment' }}
+                    </div>
+                    <div class="text-[11px] text-slate-500">
+                        <i class="fas fa-clock mr-1 text-primary"></i> {{ b.start_time or '10:00' }} - {{ b.end_time or '12:00' }}
+                    </div>
+                    <div class="text-[11px] text-slate-500">
+                        <i class="fas fa-user mr-1 text-slate-400"></i> {{ b.customer.name if b.customer else 'Customer' }} &bull; {{ format_inr(b.total_amount) }}
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-span-3 py-12 text-center text-xs text-slate-400">
+                    No bookings found on the calendar schedule.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

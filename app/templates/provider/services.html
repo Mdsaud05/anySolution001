@@ -1,0 +1,112 @@
+{% extends "layouts/provider.html" %}
+
+{% block title %}Browse Open Requests - AnySolution{% endblock %}
+{% block page_heading %}Open Customer Requests & Bid Opportunities{% endblock %}
+
+{% block content %}
+<div class="space-y-6" x-data="{ bidModal: false, selectedReqId: null, selectedTitle: '', selectedBudget: '' }">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Available Jobs in Mumbai</h2>
+            <p class="text-xs text-slate-500">Review client requirements and submit competitive bids.</p>
+        </div>
+
+        <!-- Filter bar -->
+        <form action="/provider/services" method="GET" class="flex gap-2">
+            <select name="category" class="bg-white border border-slate-200 text-xs text-slate-800 rounded-xl px-3 py-2">
+                <option value="">All Categories</option>
+                {% for c in categories %}
+                    <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="location" placeholder="Filter area (e.g. Bandra)" class="bg-white border border-slate-200 text-xs text-slate-800 rounded-xl px-3 py-2">
+            <button type="submit" class="bg-slate-900 text-white font-bold text-xs px-4 py-2 rounded-xl">Filter</button>
+        </form>
+    </div>
+
+    <!-- Requests List -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for req in requests %}
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-blue-50 text-primary text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                            {{ req.category.name if req.category else 'General' }}
+                        </span>
+                        <div class="text-xs font-black text-emerald-600">
+                            Budget: {{ format_inr(req.budget_min) }} - {{ format_inr(req.budget_max) }}
+                        </div>
+                    </div>
+
+                    <h3 class="font-extrabold text-sm text-slate-900">{{ req.title }}</h3>
+                    <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">{{ req.description }}</p>
+
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span><i class="fas fa-map-marker-alt text-red-500 mr-1"></i> {{ req.location }}</span>
+                        <span><i class="fas fa-calendar mr-1"></i> {{ req.preferred_date.strftime('%d %b %Y') if req.preferred_date else 'Flexible' }}</span>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    {% if req.id in proposed_ids %}
+                        <button disabled class="w-full bg-slate-100 text-slate-400 font-bold text-xs py-2.5 rounded-xl cursor-not-allowed">
+                            <i class="fas fa-check-circle mr-1"></i> Proposal Already Submitted
+                        </button>
+                    {% else %}
+                        <button @click="bidModal = true; selectedReqId = {{ req.id }}; selectedTitle = '{{ req.title }}'; selectedBudget = '{{ format_inr(req.budget_min) }} - {{ format_inr(req.budget_max) }}'" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl transition-all shadow-md shadow-emerald-500/20">
+                            Submit Proposal & Quote &rarr;
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="col-span-2 bg-white p-12 rounded-3xl text-center border border-slate-200">
+                <p class="text-xs text-slate-400">No open customer service requests matching your criteria.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Submit Proposal Modal -->
+    <div x-show="bidModal" x-transition class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-extrabold text-sm text-slate-900">Submit Proposal</h3>
+                    <div class="text-[11px] text-slate-400" x-text="selectedTitle"></div>
+                </div>
+                <button @click="bidModal = false" class="text-slate-400 hover:text-slate-900"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form :action="'/provider/services/' + selectedReqId + '/proposal'" method="POST" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Your Proposed Price (INR ₹)</label>
+                        <input type="number" name="proposed_price" min="50" step="50" required placeholder="800" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Estimated Days</label>
+                        <input type="number" name="estimated_days" min="1" max="30" value="1" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Proposal Message to Customer</label>
+                    <textarea name="message" rows="3" required placeholder="Explain your approach, equipment used, and why the client should hire you..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Internal Notes (Optional)</label>
+                    <input type="text" name="notes" placeholder="e.g. Bring extra 20A circuit breaker" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" @click="bidModal = false" class="text-xs font-bold text-slate-500 px-4 py-2">Cancel</button>
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-6 py-2.5 rounded-xl shadow-md">
+                        Send Proposal to Customer &rarr;
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

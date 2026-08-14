@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AnySolution - On-Demand Home Services & Repairs{% endblock %}</title>
+    <meta name="description" content="Book trusted, background-verified professionals for home cleaning, plumbing, electrician, AC repairs, painting, and more across India.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C67F2',
+                        'primary-hover': '#1b53db',
+                        secondary: '#6E4FF0',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+    <!-- Top Promotional Notice Bar -->
+    <div class="bg-primary-gradient text-white text-xs font-semibold py-2 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="hidden sm:flex items-center gap-2">
+                <i class="fas fa-shield-alt text-amber-300"></i>
+                <span>100% Background Verified & Certified Technicians</span>
+            </div>
+            <div class="mx-auto sm:mx-0 flex items-center gap-4">
+                <span><i class="fas fa-phone-alt mr-1"></i> Helpline: +91 98765 43210</span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fas fa-clock mr-1"></i> Available 24/7 in Mumbai</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Public Navbar -->
+    <header class="bg-white sticky top-0 z-40 border-b border-slate-200 shadow-sm" x-data="{ mobileOpen: false, categoryDropdown: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-8">
+                    <a href="/" class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-primary-gradient flex items-center justify-center text-white font-black text-xl shadow-md shadow-blue-500/20">
+                            A
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-extrabold text-xl tracking-tight text-slate-900 leading-none">Any<span class="text-primary-gradient">Solution</span></span>
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Services On-Demand</span>
+                        </div>
+                    </a>
+
+                    <!-- Nav Links -->
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                        <a href="/" class="hover:text-primary transition-colors">Home</a>
+                        
+                        <!-- Categories Dropdown -->
+                        <div class="relative" @mouseenter="categoryDropdown = true" @mouseleave="categoryDropdown = false">
+                            <button class="flex items-center gap-1 hover:text-primary transition-colors py-2">
+                                <span>Services</span>
+                                <i class="fas fa-chevron-down text-[10px] transition-transform duration-200" :class="{ 'rotate-180': categoryDropdown }"></i>
+                            </button>
+                            <div x-show="categoryDropdown" x-transition.opacity.duration.200ms class="absolute left-0 top-full w-64 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 z-50">
+                                <a href="/category/home-cleaning" class="flex items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-primary transition-colors">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-primary flex items-center justify-center"><i class="fas fa-broom"></i></div>
+                                    <div><div class="font-bold text-xs">Home Cleaning</div><div class="text-[10px] text-slate-400">Deep clean & sanitization</div></div>
+                                </a>
+                                <a href="/category/plumbing" class="flex items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-primary transition-colors">
+                                    <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center"><i class="fas fa-faucet"></i></div>
+                                    <div><div class="font-bold text-xs">Plumbing</div><div class="text-[10px] text-slate-400">Pipes, leaks & drains</div></div>
+                                </a>
+                                <a href="/category/electrician" class="flex items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-primary transition-colors">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fas fa-bolt"></i></div>
+                                    <div><div class="font-bold text-xs">Electrician</div><div class="text-[10px] text-slate-400">Wiring, switches & fixtures</div></div>
+                                </a>
+                                <a href="/category/ac-repair" class="flex items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-primary transition-colors">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fas fa-wind"></i></div>
+                                    <div><div class="font-bold text-xs">AC Repair</div><div class="text-[10px] text-slate-400">Gas charging & service</div></div>
+                                </a>
+                                <div class="border-t border-slate-100 my-1"></div>
+                                <a href="/#categories" class="block px-4 py-1.5 text-xs text-primary font-bold hover:underline">View All 8+ Categories &rarr;</a>
+                            </div>
+                        </div>
+
+                        <a href="/how-it-works" class="hover:text-primary transition-colors">How It Works</a>
+                        <a href="/about" class="hover:text-primary transition-colors">About</a>
+                        <a href="/contact" class="hover:text-primary transition-colors">Contact</a>
+                        <a href="/faqs" class="hover:text-primary transition-colors">FAQs</a>
+                    </nav>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    {% if current_user %}
+                        {% if current_user.role == 'admin' %}
+                            <a href="/admin/dashboard" class="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-sm">
+                                <i class="fas fa-user-shield text-amber-400"></i> Admin Panel
+                            </a>
+                        {% elif current_user.role == 'provider' %}
+                            <a href="/provider/dashboard" class="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-sm">
+                                <i class="fas fa-briefcase text-emerald-400"></i> Provider Dashboard
+                            </a>
+                        {% else %}
+                            <a href="/customer/dashboard" class="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-sm shadow-blue-500/20">
+                                <i class="fas fa-th-large"></i> Customer Dashboard
+                            </a>
+                            <a href="/customer/services/create" class="hidden md:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
+                                <i class="fas fa-plus"></i> Post a Request
+                            </a>
+                        {% endif %}
+
+                        <!-- User Profile Dropdown -->
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open" class="flex items-center gap-2 p-1.5 rounded-full hover:bg-slate-100 transition-colors border border-slate-200">
+                                <div class="w-8 h-8 rounded-full bg-primary-gradient text-white flex items-center justify-center font-bold text-xs">
+                                    {{ current_user.name[0].upper() }}
+                                </div>
+                                <span class="hidden md:inline text-xs font-bold text-slate-700 max-w-[100px] truncate">{{ current_user.name }}</span>
+                                <i class="fas fa-chevron-down text-[10px] text-slate-400 mr-1"></i>
+                            </button>
+                            <div x-show="open" @click.away="open = false" x-transition class="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+                                <div class="px-4 py-2 border-b border-slate-100">
+                                    <div class="font-bold text-xs text-slate-800">{{ current_user.name }}</div>
+                                    <div class="text-[10px] text-slate-400 truncate">{{ current_user.email }}</div>
+                                    <span class="inline-block mt-1 text-[9px] uppercase font-extrabold px-2 py-0.5 rounded-full {% if current_user.role == 'admin' %}bg-amber-100 text-amber-700{% elif current_user.role == 'provider' %}bg-purple-100 text-purple-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                                        {{ current_user.role }}
+                                    </span>
+                                </div>
+                                {% if current_user.role == 'customer' %}
+                                    <a href="/customer/dashboard" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-th-large mr-2 text-slate-400"></i> Dashboard</a>
+                                    <a href="/customer/services" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-clipboard-list mr-2 text-slate-400"></i> My Requests</a>
+                                    <a href="/customer/bookings" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-calendar-check mr-2 text-slate-400"></i> Bookings</a>
+                                    <a href="/customer/profile" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-user-circle mr-2 text-slate-400"></i> Profile</a>
+                                {% elif current_user.role == 'provider' %}
+                                    <a href="/provider/dashboard" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-briefcase mr-2 text-slate-400"></i> Provider Dashboard</a>
+                                    <a href="/provider/profile" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-id-card mr-2 text-slate-400"></i> My Profile & Rates</a>
+                                    <a href="/provider/earnings" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-wallet mr-2 text-slate-400"></i> Earnings</a>
+                                {% else %}
+                                    <a href="/admin/dashboard" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-chart-pie mr-2 text-slate-400"></i> Admin Analytics</a>
+                                    <a href="/admin/users" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-users mr-2 text-slate-400"></i> Manage Users</a>
+                                    <a href="/admin/settings" class="block px-4 py-2 text-xs text-slate-700 hover:bg-slate-50"><i class="fas fa-cog mr-2 text-slate-400"></i> System Settings</a>
+                                {% endif %}
+                                <div class="border-t border-slate-100 my-1"></div>
+                                <form action="/logout" method="POST">
+                                    <button type="submit" class="w-full text-left px-4 py-2 text-xs text-red-600 hover:bg-red-50 font-bold"><i class="fas fa-sign-out-alt mr-2"></i> Sign Out</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="/login" class="text-xs font-bold text-slate-700 hover:text-primary px-3 py-2 transition-colors">Sign In</a>
+                        <a href="/register" class="bg-primary hover:bg-primary-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-blue-500/20 transition-all">Get Started</a>
+                    {% endif %}
+
+                    <!-- Mobile Menu Button -->
+                    <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 text-slate-600 hover:text-slate-900">
+                        <i class="fas fa-bars text-xl" x-show="!mobileOpen"></i>
+                        <i class="fas fa-times text-xl" x-show="mobileOpen"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div x-show="mobileOpen" x-transition class="lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2">
+            <a href="/" class="block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">Home</a>
+            <a href="/how-it-works" class="block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">How It Works</a>
+            <a href="/about" class="block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">About Us</a>
+            <a href="/contact" class="block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">Contact Support</a>
+            <a href="/faqs" class="block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">FAQs</a>
+            {% if not current_user %}
+                <div class="pt-2 border-t border-slate-100 flex gap-2">
+                    <a href="/login" class="flex-1 text-center py-2 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">Login</a>
+                    <a href="/register" class="flex-1 text-center py-2 bg-primary text-white rounded-xl text-xs font-bold">Register</a>
+                </div>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Flash Messages (Alerts) -->
+    {% if flash_message %}
+        <div class="flash-alert fixed top-20 right-5 z-50 max-w-md bg-white border border-emerald-200 text-emerald-800 px-5 py-4 rounded-2xl shadow-xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="text-xs font-semibold">{{ flash_message }}</div>
+        </div>
+    {% endif %}
+    {% if flash_error %}
+        <div class="flash-alert fixed top-20 right-5 z-50 max-w-md bg-white border border-red-200 text-red-800 px-5 py-4 rounded-2xl shadow-xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="text-xs font-semibold">{{ flash_error }}</div>
+        </div>
+    {% endif %}
+
+    <!-- Main Content Block -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+                <!-- Col 1: Brand & Newsletter -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-xl bg-primary-gradient flex items-center justify-center text-white font-black text-lg">
+                            A
+                        </div>
+                        <span class="font-extrabold text-xl text-white tracking-tight">Any<span class="text-primary-gradient">Solution</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                        India's premier on-demand home maintenance, repair, and lifestyle service platform. Verified technicians, transparent pricing, and instant booking.
+                    </p>
+                    <form action="/newsletter" method="POST" class="flex gap-2 max-w-sm">
+                        <input type="email" name="email" required placeholder="Enter your email" class="bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-xs px-4 py-2.5 rounded-xl flex-grow focus:outline-none focus:border-primary">
+                        <button type="submit" class="bg-primary hover:bg-primary-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Col 2: Popular Services -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="/category/home-cleaning" class="hover:text-white transition-colors">Home Cleaning</a></li>
+                        <li><a href="/category/plumbing" class="hover:text-white transition-colors">Plumbing Works</a></li>
+                        <li><a href="/category/electrician" class="hover:text-white transition-colors">Electrical Repairs</a></li>
+                        <li><a href="/category/ac-repair" class="hover:text-white transition-colors">AC Repair & Gas</a></li>
+                        <li><a href="/category/painting" class="hover:text-white transition-colors">Painting Services</a></li>
+                        <li><a href="/category/pest-control" class="hover:text-white transition-colors">Pest Control</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Company -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Company</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="/about" class="hover:text-white transition-colors">About AnySolution</a></li>
+                        <li><a href="/how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="/contact" class="hover:text-white transition-colors">Contact Support</a></li>
+                        <li><a href="/faqs" class="hover:text-white transition-colors">Help Center & FAQs</a></li>
+                        <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: For Partners & API -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Partners & Tech</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="/register" class="hover:text-white transition-colors"><i class="fas fa-handshake mr-1 text-emerald-400"></i> Join as Provider</a></li>
+                        <li><a href="/docs" target="_blank" class="hover:text-white transition-colors"><i class="fas fa-code mr-1 text-blue-400"></i> REST API (Swagger)</a></li>
+                        <li><a href="/redoc" target="_blank" class="hover:text-white transition-colors"><i class="fas fa-book mr-1 text-purple-400"></i> API ReDoc</a></li>
+                        <li class="pt-2 text-[11px] text-slate-500 font-semibold">
+                            <i class="fas fa-map-marker-alt mr-1"></i> BKC, Mumbai 400051
+                        </li>
+                        <li class="text-[11px] text-slate-500 font-semibold">
+                            <i class="fas fa-envelope mr-1"></i> contact@anysolution.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <div>&copy; 2026 AnySolution Technologies Pvt. Ltd. All rights reserved. Powered by Python & FastAPI.</div>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <a href="#" class="hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

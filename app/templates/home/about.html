@@ -1,0 +1,33 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}About Us - AnySolution{% endblock %}
+
+{% block content %}
+<div class="py-16 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+        <span class="bg-primary/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Our Story & Mission</span>
+        <h1 class="text-4xl font-black">Transforming Home Services Across India</h1>
+        <p class="text-sm text-slate-300 max-w-2xl mx-auto">AnySolution was created with a single vision: bringing reliability, standardized transparent pricing in INR, and verified excellence to everyday home repairs.</p>
+    </div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-primary flex items-center justify-center text-xl font-bold"><i class="fas fa-shield-alt"></i></div>
+            <h3 class="font-extrabold text-base text-slate-900">100% Verified Pros</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Every professional on our network undergoes criminal background verification and skill tests.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold"><i class="fas fa-rupee-sign"></i></div>
+            <h3 class="font-extrabold text-base text-slate-900">Upfront INR Pricing</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">No hidden surcharges. Compare proposals and pay directly using UPI, Cards, or NetBanking.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-bold"><i class="fas fa-award"></i></div>
+            <h3 class="font-extrabold text-base text-slate-900">Satisfaction Promise</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">If something is not done right, our customer support team provides rework or full refund guarantee.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

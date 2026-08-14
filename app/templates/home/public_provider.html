@@ -1,0 +1,111 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}{{ provider.name }} - Verified Specialist Profile - AnySolution{% endblock %}
+
+{% block content %}
+<div class="bg-slate-900 text-white py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div class="w-24 h-24 rounded-3xl bg-primary-gradient text-white flex items-center justify-center font-black text-3xl shadow-xl shadow-blue-500/20 flex-shrink-0">
+                {{ provider.name[0].upper() }}
+            </div>
+            <div class="space-y-2 text-center sm:text-left flex-grow">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <h1 class="text-2xl sm:text-3xl font-black">{{ provider.name }}</h1>
+                    {% if provider.is_verified %}
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full"><i class="fas fa-check-circle mr-1"></i> Verified Partner</span>
+                    {% endif %}
+                </div>
+                <div class="text-xs text-slate-300 font-semibold">{{ provider.company_name or provider.professional_title or 'Specialist' }} &bull; {{ provider.city or 'Mumbai' }}, {{ provider.state or 'Maharashtra' }}</div>
+                <div class="flex items-center justify-center sm:justify-start gap-4 text-xs pt-1">
+                    <span class="text-amber-400 font-bold"><i class="fas fa-star mr-1"></i> {{ provider.rating or '5.0' }} / 5.0 Rating</span>
+                    <span class="text-slate-400">|</span>
+                    <span class="text-slate-300"><i class="fas fa-check-double mr-1 text-emerald-400"></i> {{ provider.completed_jobs or 45 }}+ Completed Jobs</span>
+                    <span class="text-slate-400">|</span>
+                    <span class="text-slate-300"><i class="fas fa-user-clock mr-1 text-blue-400"></i> {{ provider.experience_years or 8 }}+ Years Exp.</span>
+                </div>
+            </div>
+            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 text-center sm:text-right flex-shrink-0">
+                <div class="text-[10px] text-slate-400 font-semibold uppercase">Hourly Rate</div>
+                <div class="text-2xl font-black text-white">{{ format_inr(provider.hourly_rate or 500) }}<span class="text-xs font-normal text-slate-400">/hr</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left: Bio, Experience, Certifications -->
+        <div class="lg:col-span-2 space-y-8">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider">About {{ provider.name }}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">{{ provider.bio or 'Dedicated professional providing top-grade installation, repairs, and scheduled maintenance services in Mumbai.' }}</p>
+            </div>
+
+            <!-- Certifications & Areas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-xs font-bold text-slate-900"><i class="fas fa-certificate text-primary mr-1"></i> Certifications</div>
+                    <ul class="text-xs text-slate-500 space-y-1">
+                        {% for cert in provider.certifications_list %}
+                            <li>&bull; {{ cert }}</li>
+                        {% else %}
+                            <li>&bull; Govt Certified Technician</li>
+                            <li>&bull; ISO 9001 Safety Standard</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="text-xs font-bold text-slate-900"><i class="fas fa-map-marked-alt text-emerald-500 mr-1"></i> Service Coverage Areas</div>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        {% for area in provider.service_areas_list %}
+                            <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-lg">{{ area }}</span>
+                        {% else %}
+                            <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-lg">Andheri</span>
+                            <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-lg">Bandra</span>
+                            <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-lg">Powai</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider">Customer Reviews ({{ reviews|length }})</h3>
+                {% for rev in reviews %}
+                    <div class="border-b border-slate-100 pb-4 space-y-1.5 last:border-0 last:pb-0">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-900">{{ rev.customer.name if rev.customer else 'Verified Customer' }}</span>
+                            <span class="text-amber-500 font-bold"><i class="fas fa-star text-[10px]"></i> {{ rev.rating }}.0</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">{{ rev.comment }}</p>
+                        {% if rev.provider_response %}
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-[11px] text-slate-600">
+                                <span class="font-bold text-primary">Response from {{ provider.name }}:</span> {{ rev.provider_response }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p class="text-xs text-slate-400">No public reviews written yet for this provider.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Right: Direct Booking Box -->
+        <div class="space-y-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-lg space-y-4 sticky top-24">
+                <h3 class="font-extrabold text-base text-slate-900">Direct Booking</h3>
+                <p class="text-xs text-slate-500">Post a direct service request to book {{ provider.name }} for your home or office.</p>
+                <div class="pt-2">
+                    <a href="/customer/services/create?provider_id={{ provider.id }}" class="w-full bg-primary-gradient hover:opacity-95 text-white font-extrabold text-xs py-3.5 rounded-2xl text-center shadow-lg shadow-blue-500/20 block transition-all">
+                        Hire {{ provider.name }} &rarr;
+                    </a>
+                </div>
+                <div class="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1">
+                    <i class="fas fa-shield-alt text-emerald-500"></i> AnySolution 100% Satisfaction Guarantee
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

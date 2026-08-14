@@ -1,0 +1,70 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}My Service Requests - AnySolution{% endblock %}
+{% block page_heading %}My Service Requests{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Your Posted Service Requests</h2>
+            <p class="text-xs text-slate-500">Track bids, proposals, and assigned specialists for your custom jobs.</p>
+        </div>
+        <a href="/customer/services/create" class="bg-primary hover:bg-primary-hover text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-blue-500/20 transition-all">
+            + Post New Request
+        </a>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                    <th class="p-4 pl-6">Job Title & Category</th>
+                    <th class="p-4">Budget Range</th>
+                    <th class="p-4">Location</th>
+                    <th class="p-4">Proposals</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 pr-6 text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+                {% for req in requests %}
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="p-4 pl-6">
+                            <div class="font-extrabold text-slate-900">{{ req.title }}</div>
+                            <div class="text-[11px] text-slate-400">{{ req.category.name if req.category else 'General' }} &bull; Posted {{ req.created_at.strftime('%d %b %Y') }}</div>
+                        </td>
+                        <td class="p-4 font-bold text-slate-700">
+                            {{ format_inr(req.budget_min) }} - {{ format_inr(req.budget_max) }}
+                        </td>
+                        <td class="p-4 text-slate-600">
+                            {{ req.location }}
+                        </td>
+                        <td class="p-4">
+                            <span class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 font-bold px-2.5 py-1 rounded-lg text-xs">
+                                <i class="fas fa-paper-plane text-[10px]"></i> {{ req.proposals|length }} Bids
+                            </span>
+                        </td>
+                        <td class="p-4">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold {% if req.status == 'open' %}bg-blue-100 text-blue-700{% elif req.status == 'assigned' %}bg-emerald-100 text-emerald-700{% else %}bg-slate-100 text-slate-600{% endif %}">
+                                {{ req.status.upper() }}
+                            </span>
+                        </td>
+                        <td class="p-4 pr-6 text-right">
+                            <a href="/customer/services/{{ req.id }}" class="bg-slate-900 hover:bg-primary text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition-colors">
+                                View & Review Bids &rarr;
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="p-12 text-center text-xs text-slate-400">
+                            You haven't posted any service requests yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Service Requests - AnySolution Admin{% endblock %}
+{% block page_heading %}Customer Service Requests & Provider Dispatch{% endblock %}
+
+{% block content %}
+<div class="space-y-6" x-data="{ assignModal: false, selectedReqId: null }">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Live Service Requests</h2>
+            <p class="text-xs text-slate-500">Monitor custom bids and manually assign certified providers.</p>
+        </div>
+
+        <form action="/admin/services" method="GET" class="flex gap-2">
+            <select name="status" class="bg-white border border-slate-200 text-xs rounded-xl px-3 py-2">
+                <option value="">All Statuses</option>
+                <option value="open" {% if status_filter == 'open' %}selected{% endif %}>Open</option>
+                <option value="assigned" {% if status_filter == 'assigned' %}selected{% endif %}>Assigned</option>
+                <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+            </select>
+            <input type="text" name="search" value="{{ search or '' }}" placeholder="Search title/area..." class="bg-white border border-slate-200 text-xs rounded-xl px-3 py-2">
+            <button type="submit" class="bg-slate-900 text-white font-bold text-xs px-4 py-2 rounded-xl">Filter</button>
+        </form>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                    <th class="p-4 pl-6">Job Details</th>
+                    <th class="p-4">Customer</th>
+                    <th class="p-4">Assigned Provider</th>
+                    <th class="p-4">Budget Range</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 pr-6 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+                {% for req in service_requests %}
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="p-4 pl-6">
+                            <div class="font-extrabold text-slate-900">{{ req.title }}</div>
+                            <div class="text-[11px] text-slate-400">{{ req.location }} &bull; {{ req.created_at.strftime('%d %b') }}</div>
+                        </td>
+                        <td class="p-4 font-bold text-slate-800">
+                            {{ req.customer.name if req.customer else 'Customer' }}
+                        </td>
+                        <td class="p-4">
+                            {% if req.assigned_provider %}
+                                <span class="font-bold text-emerald-600">{{ req.assigned_provider.name }}</span>
+                            {% else %}
+                                <button @click="assignModal = true; selectedReqId = {{ req.id }}" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-[10px] px-2.5 py-1 rounded-lg">
+                                    + Assign Provider
+                                </button>
+                            {% endif %}
+                        </td>
+                        <td class="p-4 font-bold text-slate-700">
+                            {{ format_inr(req.budget_min) }} - {{ format_inr(req.budget_max) }}
+                        </td>
+                        <td class="p-4">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold {% if req.status == 'open' %}bg-blue-100 text-blue-700{% elif req.status == 'assigned' %}bg-purple-100 text-purple-700{% else %}bg-slate-100 text-slate-600{% endif %}">
+                                {{ req.status.upper() }}
+                            </span>
+                        </td>
+                        <td class="p-4 pr-6 text-right space-x-2">
+                            <a href="/admin/services/{{ req.id }}" class="text-xs font-bold text-primary hover:underline">View</a>
+                            <form action="/admin/services/{{ req.id }}/delete" method="POST" class="inline-block" onsubmit="return confirm('Delete request?')">
+                                <button type="submit" class="text-xs text-red-500 hover:underline">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Assign Modal -->
+    <div x-show="assignModal" x-transition class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-slate-900">Assign Verified Specialist</h3>
+                <button @click="assignModal = false" class="text-slate-400 hover:text-slate-900"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form :action="'/admin/services/' + selectedReqId + '/assign'" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select Provider</label>
+                    <select name="assigned_provider_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 font-bold">
+                        {% for p in providers %}
+                            <option value="{{ p.id }}">{{ p.name }} ({{ p.company_name or 'Specialist' }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-md">
+                    Confirm Assignment &rarr;
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

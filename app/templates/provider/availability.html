@@ -1,0 +1,59 @@
+{% extends "layouts/provider.html" %}
+
+{% block title %}Working Schedule & Leaves - AnySolution{% endblock %}
+{% block page_heading %}Working Hours & Holiday Schedule{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+    <!-- Weekly Schedule Form -->
+    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Weekly Operating Hours (Monday - Sunday)</h2>
+            <p class="text-xs text-slate-500">Clients will only be allowed to book appointments during your active time slots.</p>
+        </div>
+
+        <form action="/provider/availability" method="POST" class="space-y-4">
+            {% set day_names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+            
+            <div class="divide-y divide-slate-100">
+                {% for day in day_names %}
+                    {% set schedule = schedules_by_day.get(day) %}
+                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="w-32">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="days.{{ day }}.available" value="true" {% if schedule and schedule.is_available %}checked{% elif not schedule and day != 'Sunday' %}checked{% endif %} class="w-4 h-4 text-emerald-600 rounded">
+                                <span class="text-xs font-extrabold text-slate-800">{{ day }}</span>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <input type="time" name="days.{{ day }}.start_time" value="{{ schedule.start_time if schedule and schedule.start_time else '09:00' }}" class="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded-xl px-3 py-1.5 font-medium">
+                            <span class="text-slate-400 text-xs">to</span>
+                            <input type="time" name="days.{{ day }}.end_time" value="{{ schedule.end_time if schedule and schedule.end_time else '19:00' }}" class="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded-xl px-3 py-1.5 font-medium">
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Holiday / Leave Section -->
+            <div class="pt-6 border-t border-slate-200 space-y-4">
+                <h3 class="text-sm font-extrabold text-slate-900">Mark Holiday / Vacation Leave</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Leave Date</label>
+                        <input type="date" name="holiday_date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Reason (e.g. Festival, Medical)</label>
+                        <input type="text" name="holiday_reason" placeholder="Personal Leave" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs text-slate-800">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-6 py-3 rounded-xl shadow-md shadow-emerald-500/20">
+                Save Schedule & Availability &rarr;
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

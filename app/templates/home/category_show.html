@@ -1,0 +1,65 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}{{ category.name }} Services - AnySolution{% endblock %}
+
+{% block content %}
+<div class="bg-slate-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                <i class="{{ category.icon or 'fas fa-tools' }}"></i> Verified Category
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black">{{ category.name }} Services</h1>
+            <p class="text-xs sm:text-sm text-slate-300">{{ category.description or 'Book verified and background-checked technicians for guaranteed satisfaction.' }}</p>
+        </div>
+        <div>
+            <a href="/customer/services/create?category_id={{ category.id }}" class="bg-primary hover:bg-primary-hover text-white font-extrabold text-xs px-6 py-3.5 rounded-2xl shadow-xl transition-all inline-block">
+                Post {{ category.name }} Request &rarr;
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+    <h3 class="text-base font-extrabold text-slate-900">Verified {{ category.name }} Specialists in Mumbai ({{ providers|length }})</h3>
+
+    {% if providers %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for p in providers %}
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-primary-gradient text-white flex items-center justify-center font-bold text-lg">
+                                {{ p.name[0].upper() }}
+                            </div>
+                            <div class="overflow-hidden">
+                                <h4 class="font-extrabold text-sm text-slate-900 truncate">{{ p.name }}</h4>
+                                <div class="text-[11px] text-slate-500 truncate">{{ p.company_name or p.professional_title or 'Specialist' }}</div>
+                                <div class="flex items-center gap-1 text-xs text-amber-500 font-bold mt-0.5">
+                                    <i class="fas fa-star text-[10px]"></i>
+                                    <span>{{ p.rating or '4.8' }}</span>
+                                    <span class="text-slate-400 font-normal text-[10px]">({{ p.completed_jobs or 40 }} jobs)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">{{ p.bio or 'Dedicated technician providing top-rated repairs and installations.' }}</p>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">Standard Rate</span>
+                            <span class="font-extrabold text-slate-900">{{ format_inr(p.hourly_rate or 500) }}/hr</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <a href="/provider/{{ p.id }}" class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-primary text-white font-bold text-xs py-2.5 rounded-xl transition-colors">
+                            Book Specialist &rarr;
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-white p-12 rounded-3xl text-center border border-slate-200">
+            <p class="text-xs text-slate-500">No providers currently listed in this category.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

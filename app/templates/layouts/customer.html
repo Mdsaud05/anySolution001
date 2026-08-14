@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Customer Portal - AnySolution{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C67F2',
+                        'primary-hover': '#1b53db',
+                        secondary: '#6E4FF0',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="bg-slate-100 text-slate-800 flex h-screen overflow-hidden" x-data="{ sidebarOpen: false }">
+
+    <!-- Sidebar -->
+    <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white flex flex-col transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto">
+        <!-- Brand -->
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800">
+            <a href="/" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-primary-gradient flex items-center justify-center text-white font-black text-lg">
+                    A
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-base tracking-tight text-white leading-none">Any<span class="text-primary-gradient">Solution</span></span>
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Customer Portal</span>
+                </div>
+            </a>
+            <button @click="sidebarOpen = false" class="md:hidden text-slate-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- User Quick Card -->
+        <div class="p-4 border-b border-slate-800">
+            <div class="flex items-center gap-3 bg-slate-800/60 p-3 rounded-xl border border-slate-700/50">
+                <div class="w-10 h-10 rounded-xl bg-primary-gradient text-white flex items-center justify-center font-bold text-sm">
+                    {{ current_user.name[0].upper() }}
+                </div>
+                <div class="overflow-hidden">
+                    <div class="font-bold text-xs text-white truncate">{{ current_user.name }}</div>
+                    <div class="text-[10px] text-emerald-400 font-semibold"><i class="fas fa-circle text-[7px] mr-1"></i> Verified Customer</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-grow p-4 space-y-1 overflow-y-auto text-xs font-semibold">
+            <a href="/customer/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'dashboard' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-th-large w-5"></i> Dashboard
+            </a>
+            <a href="/customer/services" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'services' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-clipboard-list w-5"></i> Service Requests
+            </a>
+            <a href="/customer/bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'bookings' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-calendar-check w-5"></i> Bookings
+            </a>
+            <a href="/customer/payments" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'payments' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-receipt w-5"></i> Payments & Receipts
+            </a>
+            <a href="/customer/reviews" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'reviews' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-star w-5 text-amber-400"></i> My Reviews
+            </a>
+            <a href="/customer/favorites" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'favorites' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-heart w-5 text-rose-400"></i> Saved Providers
+            </a>
+            <a href="/customer/addresses" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'addresses' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-map-marker-alt w-5"></i> Saved Addresses
+            </a>
+            <a href="/customer/support" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'support' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-headset w-5"></i> Help & Support
+            </a>
+            <a href="/customer/settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'settings' %}bg-primary text-white font-bold shadow-md shadow-blue-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-cog w-5"></i> Account Settings
+            </a>
+        </nav>
+
+        <!-- Bottom Logout -->
+        <div class="p-4 border-t border-slate-800">
+            <form action="/logout" method="POST">
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white text-xs font-bold py-2.5 rounded-xl transition-all">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="flex-grow flex flex-col overflow-hidden">
+        <!-- Topbar -->
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-30">
+            <div class="flex items-center gap-4">
+                <button @click="sidebarOpen = true" class="md:hidden text-slate-600 hover:text-slate-900 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="text-sm font-bold text-slate-800">{% block page_heading %}Customer Overview{% endblock %}</div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="/customer/services/create" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-sm shadow-blue-500/20">
+                    <i class="fas fa-plus"></i> Post Service Request
+                </a>
+                <a href="/customer/notifications" class="relative p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors">
+                    <i class="fas fa-bell text-base"></i>
+                    {% if unread_notifications_count and unread_notifications_count > 0 %}
+                        <span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-500 text-white font-bold text-[9px] flex items-center justify-center">
+                            {{ unread_notifications_count }}
+                        </span>
+                    {% endif %}
+                </a>
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-primary transition-colors flex items-center gap-1">
+                    <i class="fas fa-home"></i> <span class="hidden sm:inline">Back to Home</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Flash alerts -->
+        {% if flash_message %}
+            <div class="m-6 mb-0 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-sm">
+                <i class="fas fa-check-circle text-emerald-600"></i> {{ flash_message }}
+            </div>
+        {% endif %}
+        {% if flash_error %}
+            <div class="m-6 mb-0 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-sm">
+                <i class="fas fa-exclamation-circle text-rose-600"></i> {{ flash_error }}
+            </div>
+        {% endif %}
+
+        <!-- Content Area -->
+        <main class="flex-grow p-6 overflow-y-auto">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

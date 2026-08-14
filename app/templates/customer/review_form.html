@@ -1,0 +1,43 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}Write Review - AnySolution{% endblock %}
+{% block page_heading %}Leave a Verified Review{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Review Your Recent Experience</h2>
+            <p class="text-xs text-slate-500">Rate the punctuality, communication, and work quality of the technician.</p>
+        </div>
+
+        <form action="/customer/reviews" method="POST" class="space-y-4">
+            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+            <input type="hidden" name="provider_id" value="{{ booking.provider_id }}">
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Rating (1 to 5 Stars)</label>
+                <select name="rating" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary font-bold text-amber-500">
+                    <option value="5">⭐⭐⭐⭐⭐ 5 Stars - Outstanding Work</option>
+                    <option value="4">⭐⭐⭐⭐ 4 Stars - Very Good</option>
+                    <option value="3">⭐⭐⭐ 3 Stars - Average</option>
+                    <option value="2">⭐⭐ 2 Stars - Needs Improvement</option>
+                    <option value="1">⭐ 1 Star - Unsatisfactory</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Your Detailed Comments</label>
+                <textarea name="comment" rows="4" required placeholder="Describe what went well or what could be improved..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary"></textarea>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <a href="/customer/bookings" class="text-xs font-bold text-slate-500 hover:text-slate-900">Cancel</a>
+                <button type="submit" class="bg-primary-gradient hover:opacity-95 text-white font-extrabold text-xs px-6 py-3 rounded-xl transition-all shadow-md shadow-blue-500/20">
+                    Submit Review &rarr;
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

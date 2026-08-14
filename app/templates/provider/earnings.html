@@ -1,0 +1,101 @@
+{% extends "layouts/provider.html" %}
+
+{% block title %}Earnings & Payouts - AnySolution{% endblock %}
+{% block page_heading %}Earnings, Revenue & Payout Transfers{% endblock %}
+
+{% block content %}
+<div class="space-y-8" x-data="{ payoutModal: false }">
+    <!-- Balance & Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-700 p-6 rounded-3xl text-white shadow-lg space-y-3">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-200">Available For Instant Payout</div>
+            <div class="text-3xl font-black">{{ format_inr(available_balance or 15400) }}</div>
+            <button @click="payoutModal = true" class="bg-white text-emerald-700 hover:bg-emerald-50 font-bold text-xs px-4 py-2 rounded-xl transition-colors shadow-md">
+                Request Bank Payout &rarr;
+            </button>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Lifetime Gross Revenue</div>
+            <div class="text-3xl font-black text-slate-900">{{ format_inr(total_earnings or 28500) }}</div>
+            <div class="text-[11px] text-emerald-600 font-semibold">100% Verified settled earnings</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pending Processing</div>
+            <div class="text-3xl font-black text-amber-600">{{ format_inr(pending_payouts or 0) }}</div>
+            <div class="text-[11px] text-slate-400">Processed within 24-48 hours via IMPS</div>
+        </div>
+    </div>
+
+    <!-- Payout Requests History -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-slate-900">Payout Transfer History</h3>
+        </div>
+
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                    <th class="p-4 pl-6">Payout ID</th>
+                    <th class="p-4">Amount</th>
+                    <th class="p-4">Method</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 pr-6 text-right">Requested At</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+                {% for pay in payout_requests %}
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="p-4 pl-6 font-bold text-slate-900">PAY-{{ '%04d' % pay.id }}</td>
+                        <td class="p-4 font-black text-emerald-600">{{ format_inr(pay.amount) }}</td>
+                        <td class="p-4 font-mono text-slate-600 uppercase text-[11px]">{{ pay.payout_method }}</td>
+                        <td class="p-4">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold {% if pay.status == 'approved' or pay.status == 'processed' %}bg-emerald-100 text-emerald-700{% else %}bg-amber-100 text-amber-700{% endif %}">
+                                {{ pay.status.upper() }}
+                            </span>
+                        </td>
+                        <td class="p-4 pr-6 text-right text-slate-400">{{ pay.created_at.strftime('%d %b %Y') }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="p-12 text-center text-xs text-slate-400">
+                            No bank payout requests made yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Payout Request Modal -->
+    <div x-show="payoutModal" x-transition class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-slate-900">Request Bank Transfer Payout</h3>
+                <button @click="payoutModal = false" class="text-slate-400 hover:text-slate-900"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form action="/provider/earnings/request-payout" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Transfer Amount (INR ₹)</label>
+                    <input type="number" name="amount" min="500" step="100" required placeholder="1000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 font-bold">
+                    <div class="text-[10px] text-slate-400 mt-1">Minimum payout threshold: ₹500.00</div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Payout Method</label>
+                    <select name="payout_method" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 font-semibold">
+                        <option value="bank_transfer">Direct Bank Transfer (IMPS/NEFT)</option>
+                        <option value="upi">Instant UPI Transfer</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 rounded-xl shadow-md">
+                    Submit Payout Request &rarr;
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

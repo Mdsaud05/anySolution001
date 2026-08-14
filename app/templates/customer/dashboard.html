@@ -1,0 +1,116 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}Customer Dashboard - AnySolution{% endblock %}
+{% block page_heading %}Welcome back, {{ current_user.name }}{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Requests</span>
+                <div class="w-8 h-8 rounded-xl bg-blue-50 text-primary flex items-center justify-center font-bold text-sm"><i class="fas fa-clipboard-list"></i></div>
+            </div>
+            <div class="text-3xl font-black text-slate-900">{{ open_requests_count or 0 }}</div>
+            <div class="text-[11px] text-slate-400">Open for provider proposals</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Bookings</span>
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm"><i class="fas fa-calendar-check"></i></div>
+            </div>
+            <div class="text-3xl font-black text-slate-900">{{ active_bookings_count or 0 }}</div>
+            <div class="text-[11px] text-emerald-600 font-semibold">Scheduled visits</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Spent</span>
+                <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm"><i class="fas fa-wallet"></i></div>
+            </div>
+            <div class="text-3xl font-black text-slate-900">{{ format_inr(total_spent or 0) }}</div>
+            <div class="text-[11px] text-slate-400">Settled invoices</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Saved Providers</span>
+                <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm"><i class="fas fa-heart"></i></div>
+            </div>
+            <div class="text-3xl font-black text-slate-900">{{ favorites_count or 0 }}</div>
+            <div class="text-[11px] text-slate-400">Favorite technicians</div>
+        </div>
+    </div>
+
+    <!-- Active Requests & Proposals Table -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Open Service Requests -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-slate-900">Your Recent Service Requests</h3>
+                <a href="/customer/services/create" class="text-xs font-bold text-primary hover:underline">+ New Request</a>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+                {% for req in recent_requests %}
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div class="overflow-hidden">
+                            <div class="font-bold text-xs text-slate-900 truncate">{{ req.title }}</div>
+                            <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+                                <span>{{ req.category.name if req.category else 'Service' }}</span>
+                                <span>&bull;</span>
+                                <span class="font-semibold text-slate-600">Budget: {{ format_inr(req.budget_min) }} - {{ format_inr(req.budget_max) }}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {% if req.status == 'open' %}bg-blue-100 text-blue-700{% elif req.status == 'assigned' %}bg-purple-100 text-purple-700{% else %}bg-slate-100 text-slate-700{% endif %}">
+                                {{ req.status.upper() }}
+                            </span>
+                            <a href="/customer/services/{{ req.id }}" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-xl">View &rarr;</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="py-8 text-center text-xs text-slate-400">
+                        No service requests posted yet.
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Upcoming Scheduled Bookings -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-slate-900">Upcoming Appointments</h3>
+                <a href="/customer/bookings" class="text-xs font-bold text-primary hover:underline">View All &rarr;</a>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+                {% for b in recent_bookings %}
+                    <div class="py-3.5 flex items-center justify-between gap-4">
+                        <div class="overflow-hidden">
+                            <div class="font-bold text-xs text-slate-900 truncate">
+                                {{ b.service_request.title if b.service_request else (b.service_type|capitalize + ' Service' if b.service_type else 'Home Appointment') }}
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                                <span class="font-bold text-emerald-600"><i class="fas fa-calendar mr-1"></i> {{ b.booking_date.strftime('%d %b %Y') if b.booking_date else 'Scheduled' }}</span>
+                                <span>&bull;</span>
+                                <span>{{ b.start_time }}</span>
+                            </div>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <div class="text-xs font-extrabold text-slate-900">{{ format_inr(b.total_amount) }}</div>
+                            <a href="/customer/bookings/{{ b.id }}" class="text-[11px] text-primary font-bold hover:underline">Details &rarr;</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="py-8 text-center text-xs text-slate-400">
+                        No upcoming bookings.
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

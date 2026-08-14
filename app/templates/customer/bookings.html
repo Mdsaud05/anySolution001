@@ -1,0 +1,78 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}My Bookings - AnySolution{% endblock %}
+{% block page_heading %}Appointments & Bookings{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Your Scheduled Bookings</h2>
+            <p class="text-xs text-slate-500">Track assigned technician visits, completion confirmations, and service receipts.</p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                    <th class="p-4 pl-6">Service / Appointment</th>
+                    <th class="p-4">Assigned Provider</th>
+                    <th class="p-4">Date & Time</th>
+                    <th class="p-4">Total Amount</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 pr-6 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+                {% for b in bookings %}
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="p-4 pl-6">
+                            <div class="font-extrabold text-slate-900">
+                                {{ b.service_request.title if b.service_request else (b.service_type|capitalize + ' Service' if b.service_type else 'Home Service Booking') }}
+                            </div>
+                            <div class="text-[11px] text-slate-400">Booking ID: #{{ b.id }}</div>
+                        </td>
+                        <td class="p-4">
+                            {% if b.provider %}
+                                <div class="font-bold text-slate-800">{{ b.provider.name }}</div>
+                                <div class="text-[11px] text-slate-400">{{ b.provider.phone or '+91 98200 88888' }}</div>
+                            {% else %}
+                                <span class="text-slate-400 italic">Assigning Pro...</span>
+                            {% endif %}
+                        </td>
+                        <td class="p-4 font-semibold text-slate-700">
+                            {{ b.booking_date.strftime('%d %b %Y') if b.booking_date else 'Scheduled' }}
+                            <div class="text-[11px] text-slate-400">{{ b.start_time or '10:00' }} - {{ b.end_time or '12:00' }}</div>
+                        </td>
+                        <td class="p-4 font-extrabold text-slate-900">
+                            {{ format_inr(b.total_amount) }}
+                        </td>
+                        <td class="p-4">
+                            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold {% if b.status == 'confirmed' %}bg-blue-100 text-blue-700{% elif b.status == 'completed' %}bg-emerald-100 text-emerald-700{% elif b.status == 'cancelled' %}bg-red-100 text-red-700{% else %}bg-amber-100 text-amber-700{% endif %}">
+                                {{ b.status.upper() }}
+                            </span>
+                        </td>
+                        <td class="p-4 pr-6 text-right space-x-2">
+                            <a href="/customer/bookings/{{ b.id }}" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-1.5 rounded-xl transition-colors">
+                                View &rarr;
+                            </a>
+                            {% if b.status == 'completed' %}
+                                <a href="/customer/reviews/{{ b.id }}/create" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-3 py-1.5 rounded-xl transition-colors">
+                                    <i class="fas fa-star text-[10px]"></i> Review
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="p-12 text-center text-xs text-slate-400">
+                            No appointments found.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

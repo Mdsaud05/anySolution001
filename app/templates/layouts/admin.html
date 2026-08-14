@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Control Suite - AnySolution{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C67F2',
+                        'primary-hover': '#1b53db',
+                        secondary: '#6E4FF0',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for analytics charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="bg-slate-100 text-slate-800 flex h-screen overflow-hidden" x-data="{ sidebarOpen: false }">
+
+    <!-- Sidebar -->
+    <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white flex flex-col transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto">
+        <!-- Brand -->
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800">
+            <a href="/admin/dashboard" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-r from-amber-500 to-red-500 flex items-center justify-center text-white font-black text-lg shadow-md shadow-amber-500/20">
+                    A
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-base tracking-tight text-white leading-none">Any<span class="text-amber-400">Solution</span></span>
+                    <span class="text-[9px] text-amber-400 font-bold uppercase tracking-wider">Superadmin Panel</span>
+                </div>
+            </a>
+            <button @click="sidebarOpen = false" class="md:hidden text-slate-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-grow p-4 space-y-1 overflow-y-auto text-xs font-semibold">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-3 py-1">Core & Analytics</div>
+            <a href="/admin/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'dashboard' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-chart-pie w-5"></i> Dashboard Analytics
+            </a>
+            <a href="/admin/reports" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'reports' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-file-invoice-dollar w-5"></i> Reports & Export
+            </a>
+
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-3 pt-3 py-1">User Operations</div>
+            <a href="/admin/users" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'users' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-users-cog w-5"></i> User Directory
+            </a>
+            <a href="/admin/providers" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'providers' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-user-check w-5"></i> Verified Providers
+            </a>
+            <a href="/admin/providers/pending" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'pending_providers' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-user-clock w-5 text-amber-400"></i> Pending Approvals
+                </div>
+            </a>
+
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-3 pt-3 py-1">Catalog & Bookings</div>
+            <a href="/admin/categories" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'categories' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-th w-5"></i> Service Categories
+            </a>
+            <a href="/admin/services" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'services' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-clipboard-list w-5"></i> Service Requests
+            </a>
+            <a href="/admin/bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'bookings' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-calendar-check w-5"></i> Bookings Ledger
+            </a>
+            <a href="/admin/bookings/calendar" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'calendar' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-calendar-alt w-5"></i> Master Calendar
+            </a>
+
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-3 pt-3 py-1">Finance & Moderation</div>
+            <a href="/admin/payments" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'payments' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-money-bill-wave w-5 text-emerald-400"></i> Payments & Refunds
+            </a>
+            <a href="/admin/reviews" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'reviews' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-star w-5 text-amber-400"></i> Reviews Moderation
+            </a>
+            <a href="/admin/settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 hover:text-white transition-colors {% if active_page == 'settings' %}bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20{% else %}text-slate-300{% endif %}">
+                <i class="fas fa-sliders-h w-5"></i> System Settings
+            </a>
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-slate-800">
+            <form action="/logout" method="POST">
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white text-xs font-bold py-2.5 rounded-xl transition-all">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out Admin
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow flex flex-col overflow-hidden">
+        <!-- Topbar -->
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-30">
+            <div class="flex items-center gap-4">
+                <button @click="sidebarOpen = true" class="md:hidden text-slate-600 hover:text-slate-900 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="text-sm font-bold text-slate-800">{% block page_heading %}Platform Overview{% endblock %}</div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                    <i class="fas fa-shield-alt text-amber-600"></i> Superadmin Mode
+                </div>
+                <a href="/docs" target="_blank" class="text-xs font-bold text-slate-600 hover:text-primary transition-colors flex items-center gap-1">
+                    <i class="fas fa-code"></i> <span class="hidden sm:inline">Swagger API</span>
+                </a>
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-primary transition-colors flex items-center gap-1">
+                    <i class="fas fa-home"></i> <span class="hidden sm:inline">Main Site</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Flash alerts -->
+        {% if flash_message %}
+            <div class="m-6 mb-0 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-sm">
+                <i class="fas fa-check-circle text-emerald-600"></i> {{ flash_message }}
+            </div>
+        {% endif %}
+        {% if flash_error %}
+            <div class="m-6 mb-0 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-sm">
+                <i class="fas fa-exclamation-circle text-rose-600"></i> {{ flash_error }}
+            </div>
+        {% endif %}
+
+        <!-- Content Area -->
+        <main class="flex-grow p-6 overflow-y-auto">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

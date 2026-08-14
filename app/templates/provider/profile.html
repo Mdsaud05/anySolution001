@@ -1,0 +1,63 @@
+{% extends "layouts/provider.html" %}
+
+{% block title %}Provider Profile & Banking - AnySolution{% endblock %}
+{% block page_heading %}Professional Profile & KYC Banking Details{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-black text-slate-900">Your Trade Credentials & Profile</h2>
+                <p class="text-xs text-slate-500">Visible to thousands of customers looking for home technicians.</p>
+            </div>
+            <a href="/provider/profile/edit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all">
+                Edit Profile & Banking &rarr;
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-100 text-xs">
+            <div>
+                <span class="text-slate-400 font-bold uppercase text-[10px]">Full Name</span>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">{{ provider.name }}</div>
+            </div>
+            <div>
+                <span class="text-slate-400 font-bold uppercase text-[10px]">Hourly Rate</span>
+                <div class="font-black text-emerald-600 text-base mt-0.5">{{ format_inr(provider.hourly_rate or 500) }}/hr</div>
+            </div>
+            <div>
+                <span class="text-slate-400 font-bold uppercase text-[10px]">Registered Business Name</span>
+                <div class="font-bold text-slate-800 mt-0.5">{{ provider.company_name or 'Independent Specialist' }}</div>
+            </div>
+            <div>
+                <span class="text-slate-400 font-bold uppercase text-[10px]">Professional Title</span>
+                <div class="font-bold text-slate-800 mt-0.5">{{ provider.professional_title or 'Certified Technician' }}</div>
+            </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 space-y-1 text-xs">
+            <span class="text-slate-400 font-bold uppercase text-[10px]">Bio & Expertise Description</span>
+            <p class="text-slate-600 leading-relaxed">{{ provider.bio or 'Dedicated home technician providing reliable repairs and installations.' }}</p>
+        </div>
+
+        <!-- Bank Details Box -->
+        <div class="pt-6 border-t border-slate-100">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3"><i class="fas fa-university text-primary mr-1"></i> Bank Account for Direct Payouts</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+                <div>
+                    <span class="text-slate-400 font-bold text-[10px] uppercase">Account Holder</span>
+                    <div class="font-bold text-slate-800">{{ provider.bank_detail.account_holder_name if provider.bank_detail else 'Not set' }}</div>
+                </div>
+                <div>
+                    <span class="text-slate-400 font-bold text-[10px] uppercase">IFSC Code</span>
+                    <div class="font-mono font-bold text-slate-800">{{ provider.bank_detail.ifsc_code if provider.bank_detail else 'Not set' }}</div>
+                </div>
+                <div>
+                    <span class="text-slate-400 font-bold text-[10px] uppercase">UPI ID</span>
+                    <div class="font-mono font-bold text-emerald-600">{{ provider.bank_detail.upi_id if provider.bank_detail else 'Not set' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

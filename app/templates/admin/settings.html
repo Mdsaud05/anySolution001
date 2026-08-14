@@ -1,0 +1,47 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}System Settings - AnySolution Admin{% endblock %}
+{% block page_heading %}Platform Configuration & Parameters{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-8">
+    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">General & Operational Settings</h2>
+            <p class="text-xs text-slate-500">Configure marketplace commission rates, payout minimums, and support helplines.</p>
+        </div>
+
+        <form action="/admin/settings" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Platform Brand Name</label>
+                <input type="text" name="site_name" value="{{ settings.get('site_name', 'AnySolution') }}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 font-bold">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Support Email Address</label>
+                <input type="email" name="site_email" value="{{ settings.get('site_email', 'contact@anysolution.com') }}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Commission Rate (%)</label>
+                    <input type="number" name="commission_rate" value="{{ settings.get('commission_rate', '10') }}" min="0" max="50" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Minimum Payout (INR ₹)</label>
+                    <input type="number" name="min_payout" value="{{ settings.get('min_payout', '500') }}" min="100" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 font-bold">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Support Helpline Phone</label>
+                <input type="text" name="support_phone" value="{{ settings.get('support_phone', '+91 98765 43210') }}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 font-bold">
+            </div>
+
+            <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs px-8 py-3 rounded-xl shadow-md transition-all">
+                Save System Settings &rarr;
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

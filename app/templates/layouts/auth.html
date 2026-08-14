@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sign In - AnySolution{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C67F2',
+                        'primary-hover': '#1b53db',
+                        secondary: '#6E4FF0',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-x-hidden">
+
+    <!-- Decorative background gradient orbs -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
+        <a href="/" class="flex items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-primary-gradient flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-blue-500/30">
+                A
+            </div>
+            <div class="flex flex-col text-left">
+                <span class="font-extrabold text-2xl tracking-tight text-white leading-none">Any<span class="text-primary-gradient">Solution</span></span>
+                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">FastAPI Platform</span>
+            </div>
+        </a>
+        <h2 class="mt-6 text-center text-2xl font-bold tracking-tight text-white">
+            {% block auth_title %}Sign in to your account{% endblock %}
+        </h2>
+        <p class="mt-1 text-center text-xs text-slate-400">
+            {% block auth_subtitle %}Access your dashboard, manage bookings & requests{% endblock %}
+        </p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0 relative z-10">
+        <!-- Flash messages -->
+        {% if flash_message %}
+            <div class="mb-4 bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 px-4 py-3 rounded-2xl text-xs font-semibold shadow-lg">
+                <i class="fas fa-check-circle mr-1.5 text-emerald-400"></i> {{ flash_message }}
+            </div>
+        {% endif %}
+        {% if flash_error %}
+            <div class="mb-4 bg-red-950/80 border border-red-500/50 text-red-300 px-4 py-3 rounded-2xl text-xs font-semibold shadow-lg">
+                <i class="fas fa-exclamation-circle mr-1.5 text-red-400"></i> {{ flash_error }}
+            </div>
+        {% endif %}
+
+        <div class="bg-slate-800/90 backdrop-blur-xl py-8 px-6 shadow-2xl rounded-3xl sm:px-10 border border-slate-700/80">
+            {% block auth_content %}{% endblock %}
+        </div>
+
+        <div class="mt-6 text-center text-xs text-slate-400">
+            <a href="/" class="hover:text-white transition-colors">&larr; Back to AnySolution Homepage</a>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

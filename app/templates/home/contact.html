@@ -1,0 +1,64 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}Contact Support - AnySolution{% endblock %}
+
+{% block content %}
+<div class="py-16 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+        <h1 class="text-4xl font-black">We're Here to Help You 24/7</h1>
+        <p class="text-sm text-slate-300">Have a query about your booking or want to partner with us? Get in touch with our Mumbai team.</p>
+    </div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Contact Form -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+            <h3 class="font-extrabold text-xl text-slate-900">Send us a Message</h3>
+            <form action="/contact" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name</label>
+                    <input type="text" name="name" required placeholder="John Doe" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                    <input type="email" name="email" required placeholder="john@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Message</label>
+                    <textarea name="message" required rows="4" placeholder="How can we assist you today?" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-primary-hover text-white font-bold text-xs py-3 rounded-xl transition-all shadow-md shadow-blue-500/20">
+                    Send Message
+                </button>
+            </form>
+        </div>
+
+        <!-- Info & Helpline -->
+        <div class="space-y-6">
+            <div class="bg-blue-50 p-6 rounded-3xl border border-blue-100 space-y-2">
+                <div class="text-xs font-bold text-primary uppercase">Customer Support Line</div>
+                <div class="text-2xl font-black text-slate-900">+91 98765 43210</div>
+                <p class="text-xs text-slate-500">Available 24 hours a day, 7 days a week for immediate emergency repair dispatch.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <div class="font-bold text-xs text-slate-900">Email Inquiries</div>
+                        <div class="text-xs text-slate-500">contact@anysolution.com</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <div class="font-bold text-xs text-slate-900">Headquarters</div>
+                        <div class="text-xs text-slate-500">Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

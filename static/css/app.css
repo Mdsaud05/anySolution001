@@ -1,0 +1,63 @@
+/* AnySolution Custom Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #2C67F2;
+    --primary-hover: #1b53db;
+    --secondary: #6E4FF0;
+    --accent: #10B981;
+    --dark: #0F172A;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1E293B;
+    background-color: #F8FAFC;
+}
+
+/* Gradient Utilities */
+.bg-primary-gradient {
+    background: linear-gradient(135deg, #2C67F2 0%, #6E4FF0 100%);
+}
+
+.text-primary-gradient {
+    background: linear-gradient(135deg, #2C67F2 0%, #6E4FF0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-dark-gradient {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+}
+
+/* Card hover glow */
+.card-hover {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(44, 103, 242, 0.08), 0 8px 10px -6px rgba(44, 103, 242, 0.08);
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}

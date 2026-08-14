@@ -1,0 +1,88 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}Saved Addresses - AnySolution{% endblock %}
+{% block page_heading %}Saved Locations & Addresses{% endblock %}
+
+{% block content %}
+<div class="space-y-6" x-data="{ addModal: false }">
+    <div class="flex items-center justify-between">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Your Saved Addresses</h2>
+            <p class="text-xs text-slate-500">Manage multiple home, office, or apartment delivery addresses.</p>
+        </div>
+        <button @click="addModal = true" class="bg-primary hover:bg-primary-hover text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-blue-500/20 transition-all">
+            + Add New Address
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for addr in addresses %}
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3 relative">
+                <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                        <i class="fas fa-map-pin text-primary"></i> {{ addr.title }}
+                    </span>
+                    {% if addr.is_default %}
+                        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Default</span>
+                    {% endif %}
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    {{ addr.address_line1 }}{% if addr.address_line2 %}, {{ addr.address_line2 }}{% endif %}<br/>
+                    {{ addr.city }}, {{ addr.state }} - {{ addr.postal_code }}
+                </p>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <form action="/customer/addresses/{{ addr.id }}/delete" method="POST">
+                        <button type="submit" class="text-xs text-red-500 hover:underline">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-span-2 bg-white p-12 rounded-3xl text-center border border-slate-200">
+                <p class="text-xs text-slate-400">No saved addresses found. Add one above.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Add Address Modal -->
+    <div x-show="addModal" x-transition class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-slate-900">Add New Address</h3>
+                <button @click="addModal = false" class="text-slate-400 hover:text-slate-900"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form action="/customer/addresses" method="POST" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Address Label</label>
+                    <input type="text" name="title" required placeholder="e.g. Home, Office, Studio" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Address Line 1</label>
+                    <input type="text" name="address_line1" required placeholder="Flat 402, Sunshine Heights" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Address Line 2 (Optional)</label>
+                    <input type="text" name="address_line2" placeholder="Linking Road, Near Metro" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">City</label>
+                        <input type="text" name="city" required value="Mumbai" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">State</label>
+                        <input type="text" name="state" required value="Maharashtra" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">PIN</label>
+                        <input type="text" name="postal_code" required placeholder="400051" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-primary-hover text-white font-bold text-xs py-2.5 rounded-xl shadow-md">
+                    Save Address
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

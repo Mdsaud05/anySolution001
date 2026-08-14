@@ -1,0 +1,59 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Verified Providers - AnySolution Admin{% endblock %}
+{% block page_heading %}Verified Service Specialists{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Active Service Providers</h2>
+            <p class="text-xs text-slate-500">Directory of all background-checked technicians across Mumbai.</p>
+        </div>
+        <a href="/admin/providers/pending" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm">
+            <i class="fas fa-user-clock mr-1"></i> Check Pending Approvals
+        </a>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                    <th class="p-4 pl-6">Provider</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Rate & Rating</th>
+                    <th class="p-4">Availability</th>
+                    <th class="p-4 pr-6 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+                {% for p in providers %}
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="p-4 pl-6">
+                            <div class="font-extrabold text-slate-900">{{ p.name }}</div>
+                            <div class="text-[11px] text-slate-400">{{ p.email }} &bull; {{ p.phone or 'N/A' }}</div>
+                        </td>
+                        <td class="p-4 font-semibold text-slate-700">
+                            {{ p.category.name if p.category else 'General Maintenance' }}
+                        </td>
+                        <td class="p-4">
+                            <div class="font-black text-slate-900">{{ format_inr(p.hourly_rate or 500) }}/hr</div>
+                            <div class="text-amber-500 font-bold text-[10px]"><i class="fas fa-star text-[8px]"></i> {{ p.rating or '4.9' }} ({{ p.completed_jobs or 0 }} jobs)</div>
+                        </td>
+                        <td class="p-4">
+                            <form action="/admin/providers/{{ p.id }}/toggle-availability" method="POST">
+                                <button type="submit" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full {% if p.is_available %}bg-emerald-100 text-emerald-700{% else %}bg-slate-100 text-slate-500{% endif %}">
+                                    {{ 'AVAILABLE' if p.is_available else 'BUSY' }}
+                                </button>
+                            </form>
+                        </td>
+                        <td class="p-4 pr-6 text-right">
+                            <a href="/admin/providers/{{ p.id }}" class="text-primary font-bold hover:underline">View Profile &rarr;</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

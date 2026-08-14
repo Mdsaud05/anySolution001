@@ -1,0 +1,80 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}{{ service_request.title }} - AnySolution{% endblock %}
+{% block page_heading %}Service Request Details{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+    <!-- Header Card -->
+    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase {% if service_request.status == 'open' %}bg-blue-100 text-blue-700{% elif service_request.status == 'assigned' %}bg-emerald-100 text-emerald-700{% else %}bg-slate-100 text-slate-700{% endif %}">
+                    Status: {{ service_request.status }}
+                </span>
+                <h1 class="text-2xl font-black text-slate-900 mt-2">{{ service_request.title }}</h1>
+                <div class="text-xs text-slate-400 mt-1">
+                    Category: <span class="font-bold text-slate-700">{{ service_request.category.name if service_request.category else 'General' }}</span> &bull; Location: <span class="font-bold text-slate-700">{{ service_request.location }}</span>
+                </div>
+            </div>
+            <div class="text-left sm:text-right">
+                <div class="text-[10px] text-slate-400 uppercase font-bold">Your Budget Range</div>
+                <div class="text-xl font-black text-slate-900">{{ format_inr(service_request.budget_min) }} - {{ format_inr(service_request.budget_max) }}</div>
+            </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100">
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Detailed Description</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">{{ service_request.description }}</p>
+        </div>
+    </div>
+
+    <!-- Submitted Proposals Section -->
+    <div class="space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">Submitted Proposals from Specialists ({{ proposals|length }})</h3>
+
+        {% for prop in proposals %}
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary-gradient text-white flex items-center justify-center font-bold text-sm">
+                            {{ prop.provider.name[0].upper() }}
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-xs text-slate-900">{{ prop.provider.name }}</div>
+                            <div class="text-[10px] text-amber-500 font-bold"><i class="fas fa-star text-[9px]"></i> {{ prop.provider.rating or '4.9' }} rating</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed"><span class="font-bold text-slate-800">Proposal:</span> {{ prop.message }}</p>
+                    <div class="text-[11px] text-slate-400">Estimated Duration: <span class="font-bold text-slate-700">{{ prop.estimated_days }} Day(s)</span></div>
+                </div>
+
+                <div class="text-left md:text-right space-y-3 flex-shrink-0">
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Proposed Price</div>
+                        <div class="text-2xl font-black text-emerald-600">{{ format_inr(prop.proposed_price) }}</div>
+                    </div>
+
+                    {% if service_request.status == 'open' and prop.status == 'pending' %}
+                        <form action="/customer/services/{{ service_request.id }}/accept-proposal/{{ prop.id }}" method="POST">
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-emerald-500/20 transition-all">
+                                <i class="fas fa-check mr-1"></i> Accept & Book Now
+                            </button>
+                        </form>
+                    {% else %}
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold {% if prop.status == 'accepted' %}bg-emerald-100 text-emerald-700{% else %}bg-slate-100 text-slate-500{% endif %}">
+                            {{ prop.status.capitalize() }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="bg-white p-8 rounded-3xl text-center border border-slate-200 space-y-2">
+                <i class="fas fa-hourglass-half text-2xl text-slate-300"></i>
+                <div class="font-bold text-xs text-slate-700">Waiting for provider proposals...</div>
+                <p class="text-[11px] text-slate-400">Nearby verified technicians have been notified and will submit quotes shortly.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

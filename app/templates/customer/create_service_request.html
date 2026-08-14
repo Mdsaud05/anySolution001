@@ -1,0 +1,65 @@
+{% extends "layouts/customer.html" %}
+
+{% block title %}Post New Service Request - AnySolution{% endblock %}
+{% block page_heading %}Post a New Custom Request{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div>
+            <h2 class="text-xl font-black text-slate-900">Describe Your Service Requirements</h2>
+            <p class="text-xs text-slate-500">Verified specialists in your city will receive your request and send tailored quotes in INR.</p>
+        </div>
+
+        <form action="/customer/services" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Service Category</label>
+                <select name="category_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}" {% if selected_category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Job Title / Brief Summary</label>
+                <input type="text" name="title" minlength="10" required placeholder="e.g. Master Bedroom Wall Deep Painting & Waterproofing" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Detailed Description of Work</label>
+                <textarea name="description" minlength="20" rows="4" required placeholder="Provide clear details on the issue, area measurements, appliance brand or special instructions..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Minimum Budget (INR ₹)</label>
+                    <input type="number" name="budget_min" min="100" step="50" required placeholder="500" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Maximum Budget (INR ₹)</label>
+                    <input type="number" name="budget_max" min="150" step="50" required placeholder="1500" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Service Location / Area (Mumbai)</label>
+                    <input type="text" name="location" required placeholder="e.g. Bandra West, Mumbai" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Date & Time</label>
+                    <input type="datetime-local" name="preferred_date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-primary">
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <a href="/customer/services" class="text-xs font-bold text-slate-500 hover:text-slate-900">Cancel</a>
+                <button type="submit" class="bg-primary-gradient hover:opacity-95 text-white font-extrabold text-xs px-6 py-3 rounded-xl transition-all shadow-md shadow-blue-500/20">
+                    Post Service Request Free &rarr;
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

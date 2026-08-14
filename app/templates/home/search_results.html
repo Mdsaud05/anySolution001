@@ -1,0 +1,75 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}Search Results for "{{ query or 'All Services' }}" - AnySolution{% endblock %}
+
+{% block content %}
+<div class="bg-slate-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-2xl sm:text-3xl font-black">Search Results</h1>
+        <p class="text-xs text-slate-300 mt-1">Showing verified providers & categories matching "<span class="text-primary-gradient font-bold">{{ query or 'All' }}</span>" in <span class="font-bold text-amber-300">{{ location or 'Mumbai' }}</span></p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Matching Categories -->
+    {% if categories %}
+        <div class="space-y-4">
+            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Matching Categories</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {% for cat in categories %}
+                    <a href="/category/{{ cat.slug }}" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3 hover:border-primary transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center"><i class="{{ cat.icon }}"></i></div>
+                        <div>
+                            <div class="font-bold text-xs text-slate-900">{{ cat.name }}</div>
+                            <div class="text-[10px] text-slate-400">View pros &rarr;</div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Matching Providers -->
+    <div class="space-y-4">
+        <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Matching Specialists ({{ providers|length }})</h3>
+        {% if providers %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for provider in providers %}
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-primary-gradient text-white flex items-center justify-center font-bold text-lg">
+                                    {{ provider.name[0].upper() }}
+                                </div>
+                                <div class="overflow-hidden">
+                                    <h4 class="font-extrabold text-sm text-slate-900 truncate">{{ provider.name }}</h4>
+                                    <div class="text-[11px] text-slate-500 truncate">{{ provider.professional_title or 'Expert Specialist' }}</div>
+                                    <div class="flex items-center gap-1 text-xs text-amber-500 font-bold mt-0.5">
+                                        <i class="fas fa-star text-[10px]"></i>
+                                        <span>{{ provider.rating or '4.8' }}</span>
+                                        <span class="text-slate-400 font-normal text-[10px]">({{ provider.completed_jobs or 30 }} jobs)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 line-clamp-2">{{ provider.bio or 'Experienced and certified professional in Mumbai.' }}</p>
+                            <div class="text-xs font-bold text-slate-900">Rate: {{ format_inr(provider.hourly_rate or 500) }}/hr</div>
+                        </div>
+                        <div class="mt-6 pt-2">
+                            <a href="/provider/{{ provider.id }}" class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-primary text-white font-bold text-xs py-2.5 rounded-xl transition-colors">
+                                View Profile & Book &rarr;
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="bg-white p-12 rounded-3xl text-center border border-slate-200 space-y-3">
+                <i class="fas fa-search text-3xl text-slate-300"></i>
+                <div class="font-bold text-sm text-slate-700">No specific providers found for this search.</div>
+                <p class="text-xs text-slate-400">Try posting a custom request to receive instant bids from all nearby specialists.</p>
+                <a href="/customer/services/create" class="inline-block bg-primary text-white text-xs font-bold px-6 py-2.5 rounded-xl">Post a Request</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

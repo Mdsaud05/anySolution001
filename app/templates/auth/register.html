@@ -1,0 +1,58 @@
+{% extends "layouts/auth.html" %}
+
+{% block title %}Create Account - AnySolution{% endblock %}
+{% block auth_title %}Create Your Account{% endblock %}
+{% block auth_subtitle %}Join thousands of customers and verified service specialists{% endblock %}
+
+{% block auth_content %}
+<form action="/register" method="POST" class="space-y-4" x-data="{ role: 'customer' }">
+    <!-- Role Toggle -->
+    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-900 rounded-xl border border-slate-700">
+        <button type="button" @click="role = 'customer'" :class="role === 'customer' ? 'bg-primary text-white font-bold' : 'text-slate-400 font-semibold'" class="py-2 text-xs rounded-lg transition-all text-center">
+            <i class="fas fa-user mr-1"></i> I need Services
+        </button>
+        <button type="button" @click="role = 'provider'" :class="role === 'provider' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 font-semibold'" class="py-2 text-xs rounded-lg transition-all text-center">
+            <i class="fas fa-tools mr-1"></i> I am a Provider
+        </button>
+    </div>
+    <input type="hidden" name="role" :value="role">
+
+    <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Full Name</label>
+        <input type="text" name="name" required placeholder="John Doe" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary">
+    </div>
+
+    <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Email Address</label>
+        <input type="email" name="email" required placeholder="user@example.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary">
+    </div>
+
+    <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Contact Phone</label>
+        <input type="text" name="phone" placeholder="+91 98765 43210" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary">
+    </div>
+
+    <!-- Provider Specific Category Field -->
+    <div x-show="role === 'provider'" x-transition>
+        <label class="block text-xs font-bold text-emerald-400 mb-1">Select Primary Trade Category</label>
+        <select name="category_id" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Create Password</label>
+        <input type="password" name="password" required minlength="8" placeholder="At least 8 characters" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary">
+    </div>
+
+    <button type="submit" class="w-full bg-primary-gradient hover:opacity-95 text-white font-extrabold text-xs py-3 rounded-xl transition-all shadow-lg shadow-blue-500/20">
+        Complete Registration &rarr;
+    </button>
+</form>
+
+<div class="mt-6 text-center text-xs text-slate-400">
+    Already have an account? <a href="/login" class="font-bold text-primary hover:underline">Sign In here</a>
+</div>
+{% endblock %}

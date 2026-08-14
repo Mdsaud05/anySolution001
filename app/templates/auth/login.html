@@ -1,0 +1,58 @@
+{% extends "layouts/auth.html" %}
+
+{% block title %}Sign In - AnySolution{% endblock %}
+{% block auth_title %}Welcome Back{% endblock %}
+{% block auth_subtitle %}Sign in to manage service bookings, proposals & account{% endblock %}
+
+{% block auth_content %}
+<form action="/login" method="POST" class="space-y-4">
+    <input type="hidden" name="next" value="{{ next_url or '' }}">
+
+    <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Email Address</label>
+        <input type="email" name="email" id="login_email" required placeholder="user@example.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary">
+    </div>
+
+    <div>
+        <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-300">Password</label>
+            <a href="/forgot-password" class="text-[11px] text-primary hover:underline">Forgot password?</a>
+        </div>
+        <input type="password" name="password" id="login_password" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary">
+    </div>
+
+    <button type="submit" class="w-full bg-primary-gradient hover:opacity-95 text-white font-extrabold text-xs py-3 rounded-xl transition-all shadow-lg shadow-blue-500/20">
+        Sign In to AnySolution &rarr;
+    </button>
+</form>
+
+<!-- 1-Click Demo Accounts Selector -->
+<div class="mt-6 pt-6 border-t border-slate-700/80">
+    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider text-center mb-3">Quick 1-Click Demo Logins</div>
+    <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="fillLogin('admin@anysolution.com', 'admin123')" class="bg-slate-900 hover:bg-slate-700 border border-slate-700 p-2 rounded-xl text-center transition-colors">
+            <div class="text-[11px] font-bold text-amber-400">Admin</div>
+            <div class="text-[9px] text-slate-400">admin123</div>
+        </button>
+        <button type="button" onclick="fillLogin('providerdemo@123gmail.com', 'password')" class="bg-slate-900 hover:bg-slate-700 border border-slate-700 p-2 rounded-xl text-center transition-colors">
+            <div class="text-[11px] font-bold text-purple-400">Provider</div>
+            <div class="text-[9px] text-slate-400">password</div>
+        </button>
+        <button type="button" onclick="fillLogin('test@example.com', 'password')" class="bg-slate-900 hover:bg-slate-700 border border-slate-700 p-2 rounded-xl text-center transition-colors">
+            <div class="text-[11px] font-bold text-blue-400">Customer</div>
+            <div class="text-[9px] text-slate-400">password</div>
+        </button>
+    </div>
+</div>
+
+<div class="mt-6 text-center text-xs text-slate-400">
+    Don't have an account yet? <a href="/register" class="font-bold text-primary hover:underline">Create an account</a>
+</div>
+
+<script>
+function fillLogin(email, password) {
+    document.getElementById('login_email').value = email;
+    document.getElementById('login_password').value = password;
+}
+</script>
+{% endblock %}

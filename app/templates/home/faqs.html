@@ -1,0 +1,34 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}Frequently Asked Questions - AnySolution{% endblock %}
+
+{% block content %}
+<div class="py-16 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+        <h1 class="text-4xl font-black">Frequently Asked Questions</h1>
+        <p class="text-sm text-slate-300">Got questions about booking, payments, or provider verification? We have answers.</p>
+    </div>
+</div>
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+        <h3 class="font-extrabold text-sm text-slate-900"><i class="fas fa-question-circle text-primary mr-2"></i> How do I post a service request?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Simply click "Post a Request", select your service category, describe the work needed, provide your location, and set your budget range in INR. Verified providers will submit proposals directly to you.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+        <h3 class="font-extrabold text-sm text-slate-900"><i class="fas fa-question-circle text-primary mr-2"></i> How does provider background verification work?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">All specialists must submit government-issued ID proofs, proof of address, trade certifications, and pass our admin KYC vetting process before they are allowed to bid on customer jobs.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+        <h3 class="font-extrabold text-sm text-slate-900"><i class="fas fa-question-circle text-primary mr-2"></i> Can I reschedule or cancel a booking?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Yes. From your Customer Dashboard under "Bookings", you can reschedule your preferred time slot or cancel up to 2 hours before the scheduled appointment.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+        <h3 class="font-extrabold text-sm text-slate-900"><i class="fas fa-question-circle text-primary mr-2"></i> How are payments and refunds processed?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">We support UPI, Debit/Credit Cards, NetBanking, and Wallets. If you are not satisfied with the completed service, our admin team can issue a full or partial refund to your original payment method.</p>
+    </div>
+</div>
+{% endblock %}

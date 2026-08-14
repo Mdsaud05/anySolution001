@@ -1,0 +1,38 @@
+{% extends "layouts/site.html" %}
+
+{% block title %}How It Works - AnySolution{% endblock %}
+
+{% block content %}
+<div class="py-16 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+        <span class="bg-primary/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Simple 4-Step Process</span>
+        <h1 class="text-4xl font-black">How AnySolution Works</h1>
+        <p class="text-sm text-slate-300">From initial request to doorstep completion in record time.</p>
+    </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-primary flex items-center justify-center font-black text-lg">1</div>
+            <h3 class="font-extrabold text-sm text-slate-900">Post Request</h3>
+            <p class="text-xs text-slate-500">Specify what repair or service you need and your budget in INR.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-lg">2</div>
+            <h3 class="font-extrabold text-sm text-slate-900">Receive Bids</h3>
+            <p class="text-xs text-slate-500">Verified specialists send competitive proposals and estimated durations.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center font-black text-lg">3</div>
+            <h3 class="font-extrabold text-sm text-slate-900">Accept & Book</h3>
+            <p class="text-xs text-slate-500">Review provider ratings and accept the best proposal to confirm your slot.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-lg">4</div>
+            <h3 class="font-extrabold text-sm text-slate-900">Pay & Review</h3>
+            <p class="text-xs text-slate-500">Pay securely via UPI or Card and download your official invoice receipt.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
